@@ -55,4 +55,5 @@ public class Transfer {
     public double getTransferTicks(){
         return transferMotor.getCurrentPosition();
     }
+    public void resetTransferEncoder(){transferMotor.resetEncoder();}
 }

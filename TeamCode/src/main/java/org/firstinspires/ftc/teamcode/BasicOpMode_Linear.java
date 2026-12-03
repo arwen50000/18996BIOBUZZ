@@ -7,6 +7,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
+import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 
 
 @TeleOp(name="Basic: Linear OpMode", group="Linear OpMode")
@@ -20,10 +23,12 @@ public class BasicOpMode_Linear extends LinearOpMode {
     private DcMotor backLeftDrive;
     private DcMotor backRightDrive;
 
-    private ZeroTransferCommand zeroTransferCommand;
+    private Command zeroTransferCommand;
 
     @Override
     public void runOpMode() {
+
+        CommandScheduler.getInstance().reset();
 
         frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeft");
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontRight");
@@ -36,7 +41,7 @@ public class BasicOpMode_Linear extends LinearOpMode {
         shooter=new Shooter(hardwareMap);
         transfer=new Transfer(hardwareMap);
 
-        zeroTransferCommand=new ZeroTransferCommand(transfer,intake);
+        zeroTransferCommand=new InstantCommand();
 
         waitForStart();
 
@@ -45,10 +50,16 @@ public class BasicOpMode_Linear extends LinearOpMode {
             else if(gamepad1.right_trigger>0){intake.setIntakeState(Intake.IntakeState.ACTIVE);}
             else{intake.setIntakeState(Intake.IntakeState.OFF);}
 
-            if(gamepad1.left_bumper){transfer.setTransferState(Transfer.TransferState.SHOOTING);}
-            if(gamepad1.leftBumperWasReleased()){}
+            if(gamepad1.leftBumperWasPressed()){
+                CommandScheduler.getInstance().cancel(zeroTransferCommand);
+                transfer.setTransferState(Transfer.TransferState.SHOOTING);
+            }
+            else if(gamepad1.leftBumperWasReleased()){
+                zeroTransferCommand=new ZeroTransferCommand(transfer,intake);
+                CommandScheduler.getInstance().schedule(zeroTransferCommand);
+            }
             //else if(gamepad1.right_bumper){transfer.setTransferState(Transfer.TransferState.ZEROING);}
-            else{transfer.setTransferState(Transfer.TransferState.BRAKING);}
+            //else{transfer.setTransferState(Transfer.TransferState.BRAKING);}
 
             if(gamepad1.x){transfer.setTransferServoState(Transfer.ServoState.UP);}
             else{transfer.setTransferServoState(Transfer.ServoState.DOWN);}
@@ -56,6 +67,7 @@ public class BasicOpMode_Linear extends LinearOpMode {
             shooter.periodic();
 
             drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+            CommandScheduler.getInstance().run();
         }
     }
     public void drive(double forward, double right, double rotate) {

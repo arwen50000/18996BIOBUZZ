@@ -7,16 +7,18 @@ import com.seattlesolvers.solverslib.command.WaitCommand;
 import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 
 public class ZeroTransferCommand extends SequentialCommandGroup {
-    private static final long extraRunTime=2000;
+    private static final double TICKS_THRESHOLD=30;
+    private static final long EXTRA_RUN_TIME=2000;
 
     public ZeroTransferCommand(Transfer transfer, Intake intake){
         addCommands(
                 new InstantCommand(()->transfer.setTransferState(Transfer.TransferState.ZEROING)),
                 new InstantCommand(()->intake.setIntakeState(Intake.IntakeState.REVERSED)),
-                new WaitUntilCommand(()->transfer.getTransferTicks()<30),
-                new WaitCommand(extraRunTime),
+                new WaitUntilCommand(()->transfer.getTransferTicks()<TICKS_THRESHOLD),
+                new WaitCommand(EXTRA_RUN_TIME),
                 new InstantCommand(()->transfer.setTransferState(Transfer.TransferState.BRAKING)),
-                new InstantCommand(()->intake.setIntakeState(Intake.IntakeState.OFF))
+                new InstantCommand(()->intake.setIntakeState(Intake.IntakeState.OFF)),
+                new InstantCommand(()->transfer.resetTransferEncoder())
         );
     }
 
