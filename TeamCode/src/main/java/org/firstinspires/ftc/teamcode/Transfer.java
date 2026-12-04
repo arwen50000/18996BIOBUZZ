@@ -11,7 +11,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 public class Transfer {
     private final double transferMotorSpeed=0.5;
     private final double transferMotorReversedSpeed=-0.5;
-    private final boolean transferIsInverted=false;
+    private final boolean transferIsInverted=true;
     private final Servo transferServo;
     private final double downPosition=0;
     private final double upPosition=1;

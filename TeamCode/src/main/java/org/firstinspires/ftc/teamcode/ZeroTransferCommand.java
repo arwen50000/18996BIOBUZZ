@@ -9,6 +9,7 @@ import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 public class ZeroTransferCommand extends SequentialCommandGroup {
     private static final double TICKS_THRESHOLD=30;
     private static final long EXTRA_RUN_TIME=2000;
+    //if motor is spinning freely at top/skipping may be an issue? may need to change ticks threshold
 
     public ZeroTransferCommand(Transfer transfer, Intake intake){
         addCommands(
