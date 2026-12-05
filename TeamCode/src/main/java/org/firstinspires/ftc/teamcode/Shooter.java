@@ -29,4 +29,9 @@ public class Shooter {
         output = Range.clip(output, -1.0, 1.0);
         shooterMotor.set(output);
     }
+
+    public void setShooterTargetTps(double shooterTargetTps){
+        this.shooterTargetTps=shooterTargetTps;
+    }
+    public void stopShooter(){shooterMotor.set(0);}
 }
