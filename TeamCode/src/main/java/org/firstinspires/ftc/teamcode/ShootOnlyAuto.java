@@ -50,6 +50,16 @@ public class ShootOnlyAuto extends LinearOpMode {
             transfer.setTransferState(Transfer.TransferState.SHOOTING);
         }
         timer.reset();
+        while (opModeIsActive() && timer.milliseconds() < SHOOTING_MS) {
+            shooter.periodic();
+            transfer.setTransferState(Transfer.TransferState.ZEROING);
+        }
+        timer.reset();
+        while (opModeIsActive() && timer.milliseconds() < SHOOTING_MS) {
+            shooter.periodic();
+            transfer.setTransferState(Transfer.TransferState.SHOOTING);
+        }
+        timer.reset();
         while (opModeIsActive() && timer.milliseconds() < DRIVE_MS) {
             shooter.stopShooter();
             drive(FORWARD, 0, 0);

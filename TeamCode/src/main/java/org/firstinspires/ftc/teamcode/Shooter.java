@@ -10,7 +10,7 @@ public class Shooter {
     private static double KS=0.15;
     private static double KV=0.00033;
     private static double KP=0.0025;
-    private double shooterTargetTps=1700;
+    private double shooterTargetTps=1550;
     private final MotorEx shooterMotor;
     private final boolean shooterIsInverted=true;
 
